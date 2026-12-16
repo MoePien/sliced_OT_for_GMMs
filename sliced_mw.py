@@ -81,7 +81,7 @@ def calc_MSW(gmm1, gmm2, pnum = 1000, threshold=None):
     C_MSW_raw = torch.zeros(means1.shape[0], means2.shape[0]).to(device)
     C_MSW = torch.ones(means1.shape[0], means2.shape[0]).to(device)
     for p in range(pnum):
-        v = torch.rand(num_features).to(device)
+        v = torch.randn(num_features).to(device)
         v = v/v.norm()
         v1 = v.unsqueeze(0).repeat((means1.shape[0], 1))
         w1, m1, s1 = project_gmm_1d(gmm1, v1)
@@ -123,7 +123,7 @@ def calc_SMSW(gmm1, gmm2, pnum = 1000, threshold=None):
     smsw_raw = torch.tensor(0.).to(device)
     smsw = torch.tensor(1.).to(device)
     for p in range(pnum):
-        v = torch.rand(num_features).to(device)
+        v = torch.randn(num_features).to(device)
         v = v/v.norm()
         v1 = v.unsqueeze(0).repeat((gmm1.means.shape[0], 1))
         w1, m1, s1 = project_gmm_1d(gmm1, v1)
@@ -140,7 +140,7 @@ def calc_SMSW(gmm1, gmm2, pnum = 1000, threshold=None):
         n2_2d = torch.concatenate([m2.unsqueeze(-1), s2.unsqueeze(-1)], dim=-1)
         if len(n2_2d.shape) == 1:
             n2_2d = n2_2d.reshape(1, -1)
-        v = torch.rand(2).to(device)
+        v = torch.randn(2).to(device)
         v = v/v.norm()
         v1 = v.unsqueeze(0).repeat((gmm1.means.shape[0], 1))
         v2 = v.unsqueeze(0).repeat((gmm2.means.shape[0], 1))
@@ -182,11 +182,11 @@ def calc_parallel_SMSW(gmm1, gmm2, pnum=1000, max=False):
     num_features = gmm1.means.shape[-1]
     
     # Generate pnum random unit vectors for the primary projection (in the gmm feature space)
-    v_main = torch.rand(pnum, num_features, device=device)
+    v_main = torch.randn(pnum, num_features, device=device)
     v_main = v_main / v_main.norm(dim=1, keepdim=True)
     
     # Generate pnum random unit vectors in 2D for projecting the (mean, std) pairs
-    v_2d = torch.rand(pnum, 2, device=device)
+    v_2d = torch.randn(pnum, 2, device=device)
     v_2d = v_2d / v_2d.norm(dim=1, keepdim=True)
 
     # Define a function that computes the squared 1D Wasserstein distance for a single projection.
