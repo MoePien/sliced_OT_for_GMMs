@@ -1,7 +1,7 @@
 # Sliced Wasserstein Distances for Gaussian Mixture Models
 
 This repository provides PyTorch-based implementations of sliced Wasserstein-type distances between Gaussian Mixture Models (GMMs). These metrics are useful for comparing distributions in high-dimensional spaces.
-Check out our preprint [(Piening and Beinert, 2025)](https://arxiv.org/abs/2504.08544) for details! We would also like to point out our main reference [(Delon and  Desolneux, 2021)](https://epubs.siam.org/doi/abs/10.1137/19M1301047) 
+Check out our paper [(Piening and Beinert, TMLR 2025)](https://openreview.net/forum?id=yPBtJ4JPwi) ([arXiv](https://arxiv.org/abs/2504.08544)) for details! We would also like to point out our main reference [(Delon and  Desolneux, 2021)](https://epubs.siam.org/doi/abs/10.1137/19M1301047) 
 for additional information.
 
 **Update (December 2026):** Projection directions are now sampled uniformly on the sphere (`torch.randn` instead of `torch.rand` before normalizing), see [issue #1](https://github.com/MoePien/sliced_OT_for_GMMs/issues/1). Thanks to Clément Bonet for spotting this! The notebooks for cluster detection, barycenters and quantization were rerun with the corrected code.
@@ -83,8 +83,10 @@ print(f"MSW Distance: {MSW_distance.item():.4f}")
 @article{piening2025slicing,
   title={Slicing the Gaussian Mixture Wasserstein Distance},
   author={Piening, Moritz and Beinert, Robert},
-  journal={arXiv preprint arXiv:2504.08544},
-  year={2025}
+  journal={Transactions on Machine Learning Research},
+  issn={2835-8856},
+  year={2025},
+  url={https://openreview.net/forum?id=yPBtJ4JPwi}
 }
 ```
 
