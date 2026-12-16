@@ -59,6 +59,29 @@ def project_gmm_1d(gmm, v):
 
     return weights_1d, mus_1d, sigmas_1d
 
+def sq_gaussian_wasserstein_distance_matrix(means1, sigmas1, means2, sigmas2):
+    """
+    Calculate a matrix of 1D 2-Wasserstein distances between all pairs of Gaussians from two sets.
+
+    Args:
+        means1 (torch.Tensor): Tensor of means for the first set of Gaussians, shape (n,).
+        sigmas1 (torch.Tensor): Tensor of standard deviations for the first set of Gaussians, shape (n,).
+        means2 (torch.Tensor): Tensor of means for the second set of Gaussians, shape (m,).
+        sigmas2 (torch.Tensor): Tensor of standard deviations for the second set of Gaussians, shape (m,).
+
+    Returns:
+        torch.Tensor: A matrix of Wasserstein distances, shape (n, m).
+    """
+    # Reshape to enable broadcasting (n, 1) and (m,) -> (n, m) for pairwise distance computation
+    mean_diff_squared = (means1[:, None] - means2[None, :]) ** 2
+    sigma_diff_squared = (sigmas1[:, None] - sigmas2[None, :]) ** 2
+    
+    # Compute the Wasserstein distances matrix
+    sq_wasserstein_distances = (mean_diff_squared + sigma_diff_squared)
+    
+    return sq_wasserstein_distances
+
+
 def calc_MSW(gmm1, gmm2, pnum = 1000, threshold=None):
     """
     Calculate the MSW metric between two GMMs

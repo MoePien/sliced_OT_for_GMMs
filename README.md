@@ -4,6 +4,8 @@ This repository provides PyTorch-based implementations of sliced Wasserstein-typ
 Check out our preprint [(Piening and Beinert, 2025)](https://arxiv.org/abs/2504.08544) for details! We would also like to point out our main reference [(Delon and  Desolneux, 2021)](https://epubs.siam.org/doi/abs/10.1137/19M1301047) 
 for additional information.
 
+**Update (December 2026):** Projection directions are now sampled uniformly on the sphere (`torch.randn` instead of `torch.rand` before normalizing), see [issue #1](https://github.com/MoePien/sliced_OT_for_GMMs/issues/1). Thanks to Clément Bonet for spotting this! The notebooks for cluster detection, barycenters and quantization were rerun with the corrected code.
+
 ## Features
 
 - 📐 **MSW (Mixture Sliced Wasserstein)**: (Partially) Sliced Wasserstein-type distance for high-dimensional GMMs.
@@ -19,7 +21,7 @@ for additional information.
   - Implements `calc_MSW`, `calc_SMSW`, `calc_parallel_SMSW` for sliced mixture Wasserstein distances
   - Projection utilities: `project_mu`, `project_sigma`, `project_gmm_1d`
 
-- `gmm_utils.py`:  
+- `GMM_utils.py`:  
   - `GaussianMixtureModel` class with sampling and conversion support
   - Utility functions for matrix operations: `nearest_psd`, `get_cholesky`, `generate_random_covariances`
  
@@ -38,7 +40,7 @@ for additional information.
 ```python
 import torch
 import sliced_mw as smw
-import gmm_utils as GMM
+import GMM_utils as GMM
 
 # Define two simple 2D GMMs with 10 components
 K = 10
